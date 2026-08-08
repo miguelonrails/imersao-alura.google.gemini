@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400&display=swap'); /* Importa as fontes Orbitron e Exo 2 do Google Fonts */
+
+* {
+    box-sizing: border-box; /* Garante que o preenchimento e a borda não aumentem o tamanho total do elemento. */
+}
+
+:root {
+    --primary-color: #e94560; /* Define a cor primária (magenta vibrante) como uma variável. */
+    --secondary-color: #f0f0f0; /* Define a cor secundária (cinza claro/off-white) como uma variável. */
+    --tertiary-color: #a2a2c4; /* Define a cor terciária (cinza-azulado) como uma variável. */
+    --bg-color: #1a1a2e; /* Define a cor de fundo (azul-marinho escuro) como uma variável. */
+}
+
+body {
+    margin: 0; /* Remove a margem padrão do corpo da página. */
+    background: var(--bg-color); /* Define a cor de fundo usando a variável --bg-color. */
+    color: var(--secondary-color); /* Define a cor do texto padrão usando a variável --secondary-color. */
+    font-family: "Exo 2", sans-serif; /* Define a família da fonte principal. */
+    font-weight: 300; /* Define um peso de fonte mais leve para o corpo do texto. */
+}
+
+header {
+    padding: 2rem 1rem; /* Define o preenchimento interno (2rem em cima/baixo, 1rem nos lados). */
+    display: flex; /* Habilita o layout flexbox para alinhar os itens. */
+    align-items: center; /* Alinha os itens flex verticalmente ao centro. */
+    justify-content: space-around; /* Distribui os itens flex com espaço ao redor. */
+    position: sticky; /* Torna o cabeçalho fixo no topo da janela de visualização ao rolar. */
+    top: 0; /* Define a posição superior do cabeçalho fixo. */
+    background: var(--bg-color); /* Define a cor de fundo do cabeçalho. */
+    z-index: 10; /* Garante que o cabeçalho fique acima de outros elementos na página. */
+    border-bottom: 1px solid var(--bg-color); /* Adiciona uma borda na parte inferior do cabeçalho. */
+    gap: 1rem; /* Define o espaçamento entre os elementos flex. */
+}
+
+nav {
+    display: flex; /* Habilita o layout flexbox. */
+    gap: 0.5rem; /* Espaçamento entre os botões. */
+}
+
+nav button {
+    background-color: transparent; /* Fundo transparente. */
+    border: 1px solid var(--tertiary-color); /* Borda sutil. */
+    color: var(--tertiary-color); /* Cor do texto. */
+    padding: 0.5rem 1rem; /* Preenchimento interno. */
+    border-radius: 2rem; /* Bordas arredondadas. */
+    cursor: pointer; /* Cursor de mão. */
+    font-family: "Exo 2", sans-serif; /* Mesma fonte do corpo. */
+    transition: all 0.2s ease; /* Transição suave. */
+}
+
+nav button:hover {
+    background-color: var(--primary-color); /* Cor de destaque ao passar o mouse. */
+    color: var(--bg-color); /* Cor do texto ao passar o mouse. */
+    border-color: var(--primary-color); /* Cor da borda ao passar o mouse. */
+}
+
+nav button.active {
+    background-color: var(--primary-color); /* Estilo para o botão ativo. */
+    color: var(--bg-color);
+    border-color: var(--primary-color);
+}
+
+header h1 {
+    font-size: 1.5rem; /* Define o tamanho da fonte. */
+    margin: 0; /* Remove a margem padrão. */
+    font-family: "Orbitron", sans-serif; /* Usa a fonte de destaque para o título principal. */
+    font-weight: 700; /* Define o peso da fonte como negrito. */
+    white-space: nowrap; /* Impede que o texto seja quebrado em várias linhas. */
+}
+
+div input {
+    padding: 0.375rem 0.75rem; /* Define o preenchimento interno. */
+    border-radius: 1rem; /* Arredonda as bordas do campo de entrada. */
+    border: 1px solid var(--tertiary-color); /* Define a borda com a cor terciária. */
+    background: var(--bg-color); /* Define a cor de fundo. */
+    font-family: inherit; /* Herda a família da fonte do elemento pai. */
+    font-size: 1.5rem; /* Define o tamanho da fonte. */
+    transition: all 0.2s ease; /* Adiciona uma transição suave para todas as propriedades em 0.2 segundos. */
+    width: 30rem; /* Define a largura do campo de entrada. */
+    color: var(--secondary-color); /* Define a cor do texto digitado. */
+    margin-right: .5rem; /* Adiciona uma margem à direita. */
+}
+
+div input::placeholder {
+    font-size: 1.2rem; /* Define o tamanho da fonte do texto do placeholder. */
+    font-weight: 300; /* Define o peso da fonte do placeholder como leve. */
+    color: var(--tertiary-color); /* Define a cor do texto do placeholder. */
+}
+
+div input:focus {
+    outline: none; /* Remove a borda de foco padrão do navegador. */
+    border-color: var(--bg-color); /* Altera a cor da borda quando o campo de entrada está em foco. */
+    box-shadow: 0 0 0 0.1rem var(--tertiary-color); /* Adiciona uma sombra para indicar o foco. */
+}
+
+#botao-busca {
+    padding: 1rem 2rem; /* Define o preenchimento interno. */
+    border-radius: 1rem; /* Arredonda as bordas do botão. */
+    border: none; /* Remove a borda padrão. */
+    cursor: pointer; /* Altera o cursor para uma mão para indicar que é clicável. */
+    font-family: inherit; /* Herda a família da fonte. */
+    font-weight: 500; /* Define o peso da fonte como médio. */
+    font-size: 1rem; /* Define o tamanho da fonte. */
+    white-space: nowrap; /* Impede que o texto do botão seja quebrado. */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Adiciona transições suaves para a cor de fundo e a cor do texto. */
+    background-color: var(--bg-color); /* Define a cor de fundo. */
+    color: var(--secondary-color); /* Define a cor do texto. */
+    border: 1px solid var(--bg-color); /* Adiciona uma borda sutil. */
+}
+
+#botao-busca:hover {
+    background-color: var(--primary-color); /* Altera a cor de fundo ao passar o mouse sobre o botão. */
+    color: var(--bg-color); /* Altera a cor do texto ao passar o mouse sobre o botão. */
+    box-shadow: 0 0 0 0.1rem var(--primary-color); /* Adiciona uma sombra ao passar o mouse. */
+}
+
+#botao-busca:active {
+    transform: scale(0.98); /* Diminui ligeiramente o tamanho do botão ao ser clicado. */
+}
+
+main {
+    overflow-y: scroll; /* Adiciona uma barra de rolagem vertical se o conteúdo exceder a altura. */
+    max-width: 80rem; /* Define a largura máxima do conteúdo principal. */
+    margin: 0 auto; /* Centraliza o conteúdo principal horizontalmente. */
+    margin-top: 2rem; /* Adiciona uma margem no topo. */
+    height: calc(100vh - 10rem - 4rem); /* Calcula a altura para preencher o espaço restante da tela (altura da viewport - altura do header - altura do footer). */
+}
+
+.card {
+    background-color: #2c2c44; /* Um fundo ligeiramente mais claro para o card. */
+    border-radius: 8px; /* Bordas arredondadas. */
+    overflow: hidden; /* Garante que a imagem não vaze das bordas arredondadas. */
+    display: flex; /* Usa flexbox para alinhar imagem e conteúdo. */
+    gap: 1rem; /* Espaço entre a imagem e o texto. */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transição suave. */
+    margin-bottom: 1.5rem; /* Margem inferior. */
+}
+
+.card-imagem {
+    width: 120px; /* Largura fixa para a imagem. */
+    flex-shrink: 0; /* Impede que a imagem encolha. */
+    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer. */
+}
+
+.card-conteudo {
+    padding: 1rem; /* Preenchimento para o conteúdo de texto. */
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efeito de elevação ao passar o mouse. */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidade. */
+    cursor: pointer; /* Altera o cursor para uma mão. */
+}
+
+.card h2 {
+    margin-top: 0; /* Remove a margem superior. */
+    font-family: "Orbitron", sans-serif; /* Usa a fonte de destaque para os títulos dos cards. */
+    font-weight: 500; /* Define o peso da fonte como médio. */
+    font-size: 1.6rem; /* Define o tamanho da fonte. */
+    border-bottom: none; /* Remove a borda inferior. */
+    padding-bottom: 0; /* Remove o preenchimento inferior. */
+    margin-bottom: 0.25rem; /* Adiciona uma pequena margem inferior. */
+    color: var(--primary-color); /* Define a cor do texto com a cor primária. */
+}
+
+.card-conteudo p {
+    margin: 0.5rem 0; /* Define as margens superior e inferior. */
+    line-height: 1.6; /* Define a altura da linha para melhor legibilidade. */
+    font-size: 1rem; /* Define o tamanho da fonte. */
+    margin-bottom: 0.5rem; /* Adiciona uma margem inferior. */
+    color: var(--tertiary-color); /* Usa a cor terciária para o texto de descrição, dando menos destaque. */
+}
+
+.card-conteudo p strong {
+    color: var(--tertiary-color); /* Define a cor do texto em negrito. */
+    font-weight: 400; /* Define o peso da fonte como normal. */
+}
+
+.card-conteudo a {
+    color: var(--primary-color); /* Define a cor do link. */
+    text-decoration: none; /* Remove o sublinhado padrão dos links. */
+    font-weight: 200; /* Define o peso da fonte como extra-leve. */
+}
+
+.card-conteudo a:hover {
+    text-decoration: underline; /* Adiciona um sublinhado ao passar o mouse sobre o link. */
+}
+
+.footer {
+    position: absolute; /* Define o posicionamento como absoluto. */
+    bottom: 0; /* Alinha o rodapé na parte inferior do seu contêiner de posicionamento. */
+    left: 0; /* Alinha o rodapé à esquerda. */
+    width: 100%; /* Define a largura como 100% da largura do contêiner. */
+    color: var(--tertiary-color); /* Define a cor do texto. */
+    background-color: var(--bg-color); /* Define a cor de fundo. */
+    padding: 15px 20px; /* Define o preenchimento interno. */
+    border-top: 1px solid #3c4043; /* Adiciona uma borda na parte superior. */
+    font-size: 0.8rem; /* Define o tamanho da fonte. */
+}
+
+.footer-location {
+    color: #9aa0a6; /* Define a cor do texto. */
+    margin-bottom: 10px; /* Adiciona uma margem na parte inferior. */
+}
+
+.footer-links {
+    list-style: none; /* Remove os marcadores de estilo da lista (bolinhas). */
+    display: flex; /* Habilita o layout flexbox. */
+    flex-wrap: wrap; /* Permite que os itens da lista quebrem para a próxima linha se não houver espaço. */
+    justify-content: center; /* Centraliza os itens da lista horizontalmente. */
+    gap: 15px; /* Define o espaçamento entre os links. */
+}
+
+.footer-links a {
+    color: var(--secondary-color); /* Define a cor do link. */
+    text-decoration: none; /* Remove o sublinhado do link. */
+    transition: color 0.2s; /* Adiciona uma transição suave para a cor do link. */
+}
+
+.footer-links a:hover {
+    color: var(--primary-color); /* Altera a cor do link ao passar o mouse (corrigido de --accent-color para --primary-color). */
+}
+
+@media (max-width: 768px) {
+    header { /* Inicia um bloco de regras de mídia para telas com largura máxima de 768px. */
+        flex-direction: column; /* Organiza os itens do cabeçalho em uma coluna. */
+        padding: 1rem; /* Reduz o preenchimento interno. */
+    }
+
+    header h1 { /* Estiliza o h1 dentro do cabeçalho em telas menores. */
+        text-align: center; /* Centraliza o texto. */
+        margin-bottom: 1rem; /* Adiciona uma margem na parte inferior. */
+    }
+
+    div input { /* Estiliza o campo de entrada em telas menores. */
+        width: 90vw; /* Define a largura como 90% da largura da janela de visualização. */
+        font-size: 1.2rem; /* Reduz o tamanho da fonte. */
+    }
+
+    main { /* Estiliza o conteúdo principal em telas menores. */
+        padding: 0 1rem; /* Adiciona preenchimento lateral. */
+    }
+
+    .card:hover { /* Estiliza o artigo ao passar o mouse em telas menores. */
+        transform: none; /* Remove o efeito de escala ao passar o mouse para evitar problemas de layout. */
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 { /* Inicia um bloco de regras de mídia para telas com largura máxima de 480px. */
+        font-size: 1rem; /* Reduz ainda mais o tamanho da fonte do título. */
+        max-width: 70%; /* Define uma largura máxima para o título. */
+        word-wrap: break-word; /* Permite que palavras longas quebrem para a próxima linha. */
+    }
+
+    div input, /* Estiliza o campo de entrada e seu placeholder em telas muito pequenas. */
+    div input::placeholder {
+        font-size: 1rem; /* Reduz o tamanho da fonte. */
+    }
+
+    .card h2 { /* Estiliza o h2 do artigo em telas muito pequenas. */
+        font-size: 1.3rem; /* Reduz o tamanho da fonte. */
+    }
+
+    header div { /* Estiliza a div dentro do cabeçalho em telas muito pequenas. */
+        display: flex; /* Habilita o layout flexbox. */
+        align-items: center; /* Alinha os itens verticalmente ao centro. */
+        justify-content: center; /* Centraliza os itens horizontalmente. */
+        flex-direction: column; /* Organiza os itens em uma coluna. */
+        gap: 0.5rem; /* Define o espaçamento entre os itens. */
+    }
+
+    .footer { /* Estiliza o rodapé em telas muito pequenas. */
+        display: none; /* Oculta o rodapé para economizar espaço. */
+    }
+
+    button { /* Estiliza o botão em telas muito pequenas. */
+        margin-top: 1rem; /* Adiciona uma margem no topo. */
+    }
+}
